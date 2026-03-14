@@ -1,96 +1,88 @@
-import Link from "next/link";
+import { FileText, Globe, Palette } from "lucide-react";
 
-import { Card } from "@/components/ui/card";
-import { pathOfThread } from "@/core/threads/utils";
 import { cn } from "@/lib/utils";
 
 import { Section } from "../section";
+import {
+  AuroraBackground,
+  MeteorBackground,
+  SpotlightBackground,
+} from "../card-backgrounds";
 
 export function CaseStudySection({ className }: { className?: string }) {
-  const caseStudies = [
+  const features = [
     {
-      threadId: "7cfa5f8f-a2f8-47ad-acbd-da7137baf990",
-      title: "Forecast 2026 Agent Trends and Opportunities",
+      icon: Globe,
+      title: "Deep Research",
       description:
-        "Create a webpage with a Deep Research report forecasting the agent technology trends and opportunities in 2026.",
+        "Analyze markets, gather data from multiple sources, and generate comprehensive reports — automatically.",
+      gradient: "from-blue-500/10 via-cyan-500/5 to-transparent",
+      iconColor: "text-blue-400",
+      borderColor: "border-blue-500/20 hover:border-blue-500/40",
+      background: <AuroraBackground />,
     },
     {
-      threadId: "4f3e55ee-f853-43db-bfb3-7d1a411f03cb",
-      title: 'Generate a Video Based On the Novel "Pride and Prejudice"',
+      icon: FileText,
+      title: "Code & Build",
       description:
-        'Search the specific scene from the novel "Pride and Prejudice", then generate a video as well as a reference image based on the scenes.',
+        "Create webpages, analyze datasets, build prototypes, and execute code in a secure sandbox environment.",
+      gradient: "from-purple-500/10 via-violet-500/5 to-transparent",
+      iconColor: "text-purple-400",
+      borderColor: "border-purple-500/20 hover:border-purple-500/40",
+      background: <MeteorBackground />,
     },
     {
-      threadId: "21cfea46-34bd-4aa6-9e1f-3009452fbeb9",
-      title: "Doraemon Explains the MOE Architecture",
+      icon: Palette,
+      title: "Creative Content",
       description:
-        "Generate a Doraemon comic strip explaining the MOE architecture to the teenagers who are interested in AI.",
-    },
-    {
-      threadId: "ad76c455-5bf9-4335-8517-fc03834ab828",
-      title: "An Exploratory Data Analysis of the Titanic Dataset",
-      description:
-        "Explore the Titanic dataset and identify the key factors that influenced survival rates with visualizations and insights.",
-    },
-    {
-      threadId: "d3e5adaf-084c-4dd5-9d29-94f1d6bccd98",
-      title: "Watch Y Combinator's Video then Conduct a Deep Research",
-      description:
-        "Watch the given Y Combinator's YouTube video and conduct a deep research on the YC's tips for technical startup founders.",
-    },
-    {
-      threadId: "3823e443-4e2b-4679-b496-a9506eae462b",
-      title: "Collect and Summarize Dr. Fei Fei Li's Podcasts",
-      description:
-        "Collect all the podcast appearances of Dr. Fei Fei Li in the last 6 months, then summarize them into a comprehensive report.",
+        "Generate presentations, images, documents, and other artifacts tailored to your needs.",
+      gradient: "from-amber-500/10 via-orange-500/5 to-transparent",
+      iconColor: "text-amber-400",
+      borderColor: "border-amber-500/20 hover:border-amber-500/40",
+      background: <SpotlightBackground />,
     },
   ];
   return (
     <Section
       className={className}
-      title="Case Studies"
-      subtitle="See how DeerFlow is used in the wild"
+      title="What AEL Cowork Can Do"
+      subtitle="Powerful AI capabilities for your team"
     >
-      <div className="container-md mt-8 grid grid-cols-1 gap-4 px-20 md:grid-cols-2 lg:grid-cols-3">
-        {caseStudies.map((caseStudy) => (
-          <Link
-            key={caseStudy.title}
-            href={pathOfThread(caseStudy.threadId) + "?mock=true"}
-            target="_blank"
+      <div className="container-md mt-12 grid grid-cols-1 gap-6 px-6 md:grid-cols-3 lg:px-20">
+        {features.map((feature) => (
+          <div
+            key={feature.title}
+            className={cn(
+              "group relative overflow-hidden rounded-2xl border bg-zinc-900/50 p-8 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1",
+              feature.borderColor,
+            )}
           >
-            <Card className="group/card relative h-64 overflow-hidden">
-              <div
-                className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat transition-all duration-300 group-hover/card:scale-110 group-hover/card:brightness-90"
-                style={{
-                  backgroundImage: `url(/images/${caseStudy.threadId}.jpg)`,
-                }}
-              ></div>
+            <div
+              className={cn(
+                "absolute inset-0 bg-gradient-to-br opacity-50 transition-opacity duration-300 group-hover:opacity-100",
+                feature.gradient,
+              )}
+            />
+            <div className="absolute inset-0 z-0 opacity-50 pointer-events-none transition-opacity duration-300 group-hover:opacity-100">
+                {feature.background}
+            </div>
+            <div className="relative z-10 flex flex-col gap-4">
               <div
                 className={cn(
-                  "flex h-full w-full translate-y-[calc(100%-60px)] flex-col items-center",
-                  "transition-all duration-300",
-                  "group-hover/card:translate-y-[calc(100%-128px)]",
+                  "flex h-12 w-12 items-center justify-center rounded-xl bg-white/5",
+                  feature.iconColor,
                 )}
               >
-                <div
-                  className="flex w-full flex-col p-4"
-                  style={{
-                    background:
-                      "linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 100%)",
-                  }}
-                >
-                  <div className="flex flex-col gap-2">
-                    <h3 className="flex h-14 items-center text-xl font-bold text-shadow-black">
-                      {caseStudy.title}
-                    </h3>
-                    <p className="box-shadow-black overflow-hidden text-sm text-white/85 text-shadow-black">
-                      {caseStudy.description}
-                    </p>
-                  </div>
-                </div>
+                <feature.icon size={24} />
               </div>
-            </Card>
-          </Link>
+              <h3 className="text-xl font-semibold text-white">
+                {feature.title}
+              </h3>
+              <p className="text-sm leading-relaxed text-zinc-400">
+                {feature.description}
+              </p>
+            </div>
+          </div>
         ))}
       </div>
     </Section>

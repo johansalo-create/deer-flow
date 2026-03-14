@@ -15,7 +15,7 @@ export function SandboxSection({ className }: { className?: string }) {
       title="Agent Runtime Environment"
       subtitle={
         <p>
-          We give DeerFlow a &quot;computer&quot;, which can execute commands,
+          AEL Cowork has a built-in runtime that can execute commands,
           manage files, and run long tasks — all in a secure Docker-based
           sandbox
         </p>

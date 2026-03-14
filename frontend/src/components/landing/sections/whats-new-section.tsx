@@ -4,14 +4,23 @@ import MagicBento, { type BentoCardProps } from "@/components/ui/magic-bento";
 import { cn } from "@/lib/utils";
 
 import { Section } from "../section";
+import {
+  AuroraBackground,
+  DotPatternBackground,
+  GridBackground,
+  MeteorBackground,
+  SpotlightBackground,
+  WaveBackground,
+} from "../card-backgrounds";
 
-const COLOR = "#0a0a0a";
+const COLOR = "transparent";
 const features: BentoCardProps[] = [
   {
     color: COLOR,
     label: "Context Engineering",
     title: "Long/Short-term Memory",
     description: "Now the agent can better understand you",
+    background: <AuroraBackground />,
   },
   {
     color: COLOR,
@@ -19,6 +28,7 @@ const features: BentoCardProps[] = [
     title: "Planning and Sub-tasking",
     description:
       "Plans ahead, reasons through complexity, then executes sequentially or in parallel",
+    background: <MeteorBackground />,
   },
   {
     color: COLOR,
@@ -26,6 +36,7 @@ const features: BentoCardProps[] = [
     title: "Skills and Tools",
     description:
       "Plug, play, or even swap built-in tools. Build the agent you want.",
+    background: <GridBackground />,
   },
 
   {
@@ -33,18 +44,21 @@ const features: BentoCardProps[] = [
     label: "Persistent",
     title: "Sandbox with File System",
     description: "Read, write, run — like a real computer",
+    background: <SpotlightBackground />,
   },
   {
     color: COLOR,
     label: "Flexible",
     title: "Multi-Model Support",
-    description: "Doubao, DeepSeek, OpenAI, Gemini, etc.",
+    description: "OpenAI, Anthropic, Gemini, DeepSeek, etc.",
+    background: <WaveBackground />,
   },
   {
     color: COLOR,
     label: "Free",
     title: "Open Source",
     description: "MIT License, self-hosted, full control",
+    background: <DotPatternBackground />,
   },
 ];
 
@@ -52,8 +66,8 @@ export function WhatsNewSection({ className }: { className?: string }) {
   return (
     <Section
       className={cn("", className)}
-      title="Whats New in DeerFlow 2.0"
-      subtitle="DeerFlow is now evolving from a Deep Research agent into a full-stack Super Agent"
+      title="Features"
+      subtitle="A full-stack AI workspace with research, code generation, and creative tools built in"
     >
       <div className="flex w-full items-center justify-center">
         <MagicBento data={features} />

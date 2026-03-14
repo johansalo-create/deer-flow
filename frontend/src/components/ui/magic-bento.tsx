@@ -9,6 +9,7 @@ export interface BentoCardProps {
   label?: React.ReactNode;
   textAutoHide?: boolean;
   disableAnimations?: boolean;
+  background?: React.ReactNode;
 }
 
 export interface BentoProps {
@@ -567,16 +568,17 @@ const MagicBento: React.FC<BentoProps> = ({
                 clickEffect={clickEffect}
                 enableMagnetism={enableMagnetism}
               >
-                <div className="magic-bento-card__header">
-                  <div className="magic-bento-card__label">{card.label}</div>
+              <div className="absolute inset-0 z-0">{card.background}</div>
+              <div className="magic-bento-card__header relative z-10">
+                <div className="magic-bento-card__label">{card.label}</div>
+              </div>
+              <div className="magic-bento-card__content relative z-10">
+                <h2 className="magic-bento-card__title">{card.title}</h2>
+                <div className="magic-bento-card__description">
+                  {card.description}
                 </div>
-                <div className="magic-bento-card__content">
-                  <h2 className="magic-bento-card__title">{card.title}</h2>
-                  <div className="magic-bento-card__description">
-                    {card.description}
-                  </div>
-                </div>
-              </ParticleCard>
+              </div>
+            </ParticleCard>
             );
           }
 
@@ -690,13 +692,13 @@ const MagicBento: React.FC<BentoProps> = ({
 
                 el.addEventListener("mousemove", handleMouseMove);
                 el.addEventListener("mouseleave", handleMouseLeave);
-                el.addEventListener("click", handleClick);
               }}
             >
-              <div className="magic-bento-card__header">
+              <div className="absolute inset-0 z-0">{card.background}</div>
+              <div className="magic-bento-card__header relative z-10">
                 <div className="magic-bento-card__label">{card.label}</div>
               </div>
-              <div className="magic-bento-card__content">
+              <div className="magic-bento-card__content relative z-10">
                 <h2 className="magic-bento-card__title">{card.title}</h2>
                 <p className="magic-bento-card__description">
                   {card.description}

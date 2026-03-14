@@ -1,6 +1,6 @@
 "use client";
 
-import { GitHubLogoIcon } from "@radix-ui/react-icons";
+import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 
 import { AuroraText } from "@/components/ui/aurora-text";
@@ -13,16 +13,20 @@ export function CommunitySection() {
     <Section
       title={
         <AuroraText colors={["#60A5FA", "#A5FA60", "#A560FA"]}>
-          Join the Community
+          Ready to get started?
         </AuroraText>
       }
-      subtitle="Contribute brilliant ideas to shape the future of DeerFlow. Collaborate, innovate, and make impacts."
+      subtitle="Start collaborating with AI in your workspace."
     >
       <div className="flex justify-center">
-        <Button className="text-xl" size="lg" asChild>
-          <Link href="https://github.com/bytedance/deer-flow" target="_blank">
-            <GitHubLogoIcon />
-            Contribute Now
+        <Button
+          size="lg"
+          asChild
+          className="group rounded-full px-8 py-6 text-base font-medium transition-all hover:scale-105"
+        >
+          <Link href="/workspace">
+            Go to Workspace
+            <ArrowRightIcon className="ml-2 size-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </Button>
       </div>
